@@ -28,6 +28,21 @@ de l'application.
 - Docker
 - Git / GitHub
 
+## Structure du projet
+
+```text
+gestion-depenses/
+├── public/             Pages accessibles depuis le navigateur
+│   ├── assets/css/     Feuilles de styles
+│   └── *.php           Pages de l'application
+├── src/                Code partagé côté PHP
+│   └── config.php      Configuration et fonctions communes
+├── database/           Scripts d'initialisation de la base
+├── Dockerfile          Image Apache/PHP
+├── docker-compose.yml  Services application, MySQL et phpMyAdmin
+└── README.md
+```
+
 ## Installation
 
 1. Installer Docker Desktop.

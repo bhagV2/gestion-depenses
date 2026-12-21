@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/../src/config.php';
 
 $total = (float) $pdo->query(
     'SELECT COALESCE(SUM(amount), 0) FROM expenses'
@@ -41,7 +41,7 @@ $categories = $pdo->query(
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Tableau de bord - Gestion des dépenses</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <header class="topbar">

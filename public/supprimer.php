@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/../src/config.php';
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     redirect('historique.php');

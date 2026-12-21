@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/../src/config.php';
 
 $categories = $pdo->query('SELECT id, name FROM categories ORDER BY name')->fetchAll();
 $categoryId = filter_input(INPUT_GET, 'category', FILTER_VALIDATE_INT);
@@ -31,7 +31,7 @@ $expenses = $statement->fetchAll();
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Historique des dépenses</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 <header class="topbar">
