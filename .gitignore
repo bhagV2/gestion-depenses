@@ -1,5 +1,6 @@
 # Configuration locale
 .env
+desktop.ini
 
 # IDE
 .vscode/
