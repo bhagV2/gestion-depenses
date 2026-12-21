@@ -1,0 +1,17 @@
+# Configuration locale
+.env
+
+# IDE
+.vscode/
+.idea/
+
+# Fichiers temporaires
+*.log
+*.tmp
+
+# Système
+.DS_Store
+Thumbs.db
+
+# Sauvegardes
+*.sql.backup
