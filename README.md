@@ -33,7 +33,7 @@ de l'application.
 ```text
 gestion-depenses/
 ├── public/             Pages accessibles depuis le navigateur
-│   ├── assets/css/     Feuilles de styles
+│   ├── css/     Feuilles de styles
 │   └── *.php           Pages de l'application
 ├── src/                Code partagé côté PHP
 │   └── config.php      Configuration et fonctions communes
