@@ -58,6 +58,13 @@ docker compose up --build -d
 
 http://localhost:8080
 
+## Encodage de la base de données
+
+La base utilise `utf8mb4` pour stocker correctement les accents. Le service
+`db-init` réapplique `database/init.sql` chaque fois que Docker Compose démarre,
+y compris avec un volume de base de données existant. Le script crée les tables
+en `utf8mb4` et ajoute les catégories manquantes sans supprimer les données.
+
 ## phpMyAdmin
 
 http://localhost:8081

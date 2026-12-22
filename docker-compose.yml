@@ -12,10 +12,13 @@ services:
     depends_on:
       db:
         condition: service_healthy
+      db-init:
+        condition: service_completed_successfully
 
   db:
     image: mysql:8.4
     restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_unicode_ci"]
     environment:
       MYSQL_DATABASE: gestion_depenses
       MYSQL_USER: gestion
@@ -29,6 +32,16 @@ services:
       interval: 5s
       timeout: 5s
       retries: 20
+
+  db-init:
+    image: mysql:8.4
+    entrypoint: ["sh", "-c"]
+    command: ["mysql --default-character-set=utf8mb4 --protocol=TCP --host=db --user=root --password=root < /docker-entrypoint-initdb.d/init.sql"]
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    depends_on:
+      db:
+        condition: service_healthy
 
   phpmyadmin:
     image: phpmyadmin:latest
